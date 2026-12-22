@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816">
+
+    <title>Space Escape - Arcade Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <!-- HEADER -->
+
+        <header class="top-bar">
+
+            <h1 class="game-logo">
+    <img src="assets/logo.png" alt="Space Escape Logo">
+</h1>
+
+            <div class="stats">
+
+                <div class="score-box">
+                    <span>SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="score-box">
+                    <span>BEST</span>
+                    <strong id="bestScore">0</strong>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- GAME AREA -->
+
+        <section class="game-area" id="gameArea">
+
+            <div class="stars" id="stars"></div>
+
+            <!-- GAME MESSAGE / MENU -->
+
+            <div class="game-message" id="gameMessage">
+
+                <img
+    src="assets/logo.png"
+    alt="Space Escape"
+    class="popup-game-logo"
+>
+
+<h2 id="messageTitle">SPACE ESCAPE</h2>
+
+                <p id="messageText">
+                    Survive in the galaxy!
+                </p>
+
+                <button id="startButton">
+                    START GAME
+                </button>
+
+                <div class="menu-options" id="menuOptions">
+
+                    <button id="difficultyButton">
+                        🎯 DIFFICULTY
+                    </button>
+
+                    <button id="instructionsButton">
+                        📖 HOW TO PLAY
+                    </button>
+
+                    <button id="settingsButton">
+                        ⚙️ SETTINGS
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SPACESHIP -->
+
+            <div class="spaceship" id="spaceship"></div>
+
+            <!-- GAME HUD -->
+
+            <div class="hud-item">
+    <img src="assets/heart.png" alt="Lives">
+    <span id="lives">3</span>
+</div>
+
+<div class="hud-item">
+    <img src="assets/coin.png" alt="Coins">
+    <span id="coins">0</span>
+</div>
+
+<div id="shieldStatus">
+    <img src="assets/shield.png" alt="Shield">
+    <span>OFF</span>
+</div>
+
+        </section>
+
+        <!-- GAME CONTROLS -->
+
+        <div class="controls">
+
+            <button id="leftButton">
+                ◀ LEFT
+            </button>
+
+            <button id="pauseButton">
+                PAUSE
+            </button>
+
+            <button id="rightButton">
+                RIGHT ▶
+            </button>
+
+            <button id="soundButton">
+    <img src="assets/sound-on.png" alt="">
+    <span>SOUND ON</span>
+</button>
+
+        </div>
+
+        <!-- INSTRUCTIONS -->
+
+        <p class="instructions">
+
+            PC: Arrow Keys or A / D
+
+            <br>
+
+            Mobile: Touch the LEFT and RIGHT buttons
+
+            <br>
+
+            Collect coins and shields. Avoid asteroids!
+
+        </p>
+
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+</html>

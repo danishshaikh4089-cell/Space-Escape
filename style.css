@@ -1,0 +1,703 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050816;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.top-bar h1 {
+    font-size: 21px;
+    color: #58dcff;
+    letter-spacing: 2px;
+}
+
+.stats {
+    display: flex;
+    gap: 8px;
+}
+
+.score-box {
+    background: #111b35;
+    padding: 9px 13px;
+    border: 1px solid #32cfff;
+    border-radius: 10px;
+}
+
+.score-box span {
+    display: block;
+    font-size: 10px;
+    color: #9baacb;
+}
+
+.score-box strong {
+    font-size: 20px;
+    color: #58dcff;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: min(65vh, 520px);
+    min-height: 320px;
+    overflow: hidden;
+    border: 2px solid #26cfff;
+    border-radius: 15px;
+    background: radial-gradient(
+        circle at 50% 30%,
+        #182b58,
+        #080d22 65%,
+        #03050d
+    );
+    box-shadow: 0 0 25px #008cff55;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: starMove linear infinite;
+}
+
+@keyframes starMove {
+    from {
+        transform: translateY(-20px);
+    }
+
+    to {
+        transform: translateY(550px);
+    }
+}
+
+.spaceship {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 42px;
+    z-index: 3;
+    user-select: none;
+    pointer-events: none;
+}
+
+.spaceship.shielded {
+    filter: drop-shadow(0 0 12px #00eaff);
+}
+
+.spaceship.invulnerable {
+    animation: damageBlink 0.15s infinite alternate;
+}
+
+@keyframes damageBlink {
+    from { opacity: 1; }
+    to { opacity: 0.25; }
+}
+
+.asteroid,
+.collectible {
+    position: absolute;
+    top: -50px;
+    z-index: 2;
+    user-select: none;
+    pointer-events: none;
+}
+
+.asteroid {
+    font-size: 34px;
+}
+
+.collectible {
+    font-size: 29px;
+    filter: drop-shadow(0 0 7px #ffd700);
+}
+
+.game-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 4;
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.game-message {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    background: #030817e8;
+    padding: 15px;
+}
+
+.game-message h2 {
+    color: #58dcff;
+    font-size: 30px;
+}
+
+.game-message p {
+    color: #c4d5ff;
+}
+
+.game-message button {
+    background: #08a9e8;
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.controls button {
+    padding: 13px 20px;
+    border: 1px solid #36cfff;
+    border-radius: 9px;
+    background: #101c38;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.controls button:active {
+    background: #087db5;
+}
+
+.instructions {
+    color: #9baacb;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+@media (max-width: 450px) {
+    .top-bar h1 {
+        font-size: 14px;
+    }
+
+    .score-box {
+        padding: 7px 9px;
+    }
+
+    .score-box strong {
+        font-size: 16px;
+    }
+
+    .controls {
+        gap: 7px;
+    }
+
+    .controls button {
+        padding: 13px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =========================
+   STEP 6 - GRAPHICS UPGRADE
+========================= */
+
+/* Custom Spaceship */
+
+.spaceship {
+    width: 42px;
+    height: 58px;
+    font-size: 0;
+    bottom: 30px;
+    background: linear-gradient(
+        90deg,
+        #1685c9,
+        #e7f8ff,
+        #1685c9
+    );
+    clip-path: polygon(
+        50% 0%,
+        68% 32%,
+        100% 78%,
+        70% 70%,
+        50% 100%,
+        30% 70%,
+        0% 78%,
+        32% 32%
+    );
+    filter: drop-shadow(0 0 9px #00cfff);
+    z-index: 3;
+}
+
+/* Spaceship engine flame */
+
+.spaceship::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 20px;
+    left: 50%;
+    bottom: -13px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        #fff3a0,
+        #ff8b24,
+        transparent
+    );
+    clip-path: polygon(20% 0, 80% 0, 50% 100%);
+    animation: engineFlame 0.16s infinite alternate;
+}
+
+@keyframes engineFlame {
+    from {
+        height: 13px;
+        opacity: 0.7;
+    }
+    to {
+        height: 23px;
+        opacity: 1;
+    }
+}
+
+/* Asteroid graphics */
+
+.asteroid {
+    width: 38px;
+    height: 38px;
+    font-size: 0 !important;
+    border-radius: 38% 55% 42% 58%;
+    background: linear-gradient(
+        135deg,
+        #a4a4a4,
+        #555b6b 45%,
+        #242b3b
+    );
+    border: 2px solid #9298a5;
+    box-shadow:
+        inset -6px -5px 8px #111827,
+        0 0 9px #8290a8;
+    transform: rotate(25deg);
+}
+
+.asteroid::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 8px;
+    top: 8px;
+    left: 8px;
+    border-radius: 50%;
+    background: #303849;
+    box-shadow:
+        12px 12px 0 -2px #303849,
+        5px 19px 0 -3px #737987;
+}
+
+/* Explosion particles */
+
+.explosion {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: explode 550ms ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--move-x), var(--move-y)) scale(0.1);
+        opacity: 0;
+    }
+}
+
+/* Shield visual */
+
+.spaceship.shielded {
+    filter:
+        drop-shadow(0 0 8px #00eaff)
+        drop-shadow(0 0 15px #00eaff);
+    outline: 2px solid #00eaff;
+}
+
+/* Sound button */
+
+#soundButton {
+    border-color: #a78bfa;
+}
+
+#soundButton:active {
+    background: #49358b;
+}
+
+/* Mobile controls */
+
+@media (max-width: 450px) {
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .controls button {
+        flex: 1;
+        min-width: 65px;
+    }
+
+    .spaceship {
+        width: 38px;
+        height: 53px;
+    }
+}
+
+
+/* ==============================
+   STEP 7 - PROFESSIONAL MENU
+============================== */
+
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(260px, 90%);
+}
+
+.menu-options button {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #32cfff;
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #10294e,
+        #07517c
+    );
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-options button:hover {
+    background: #087db5;
+    box-shadow: 0 0 15px #00cfff88;
+    transform: scale(1.03);
+}
+
+.menu-options button:active {
+    transform: scale(0.97);
+}
+
+/* Main menu title */
+
+.game-message h2 {
+    color: #58dcff;
+    text-shadow: 0 0 15px #00cfff;
+    letter-spacing: 2px;
+}
+
+/* Main menu paragraph */
+
+.game-message p {
+    color: #c4d5ff;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+/* Start button upgrade */
+
+#startButton {
+    min-width: 200px;
+    background: linear-gradient(
+        135deg,
+        #00a8e8,
+        #0759b8
+    );
+    border: 1px solid #70e5ff;
+    box-shadow: 0 0 15px #00aaff66;
+    transition: 0.2s ease;
+}
+
+#startButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00cfff;
+}
+
+/* Menu animation */
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.game-message {
+    animation: menuAppear 0.35s ease;
+}
+
+/* Mobile menu */
+
+@media (max-width: 450px) {
+
+    .game-message h2 {
+        font-size: 24px;
+    }
+
+    .menu-options {
+        width: 85%;
+        gap: 8px;
+    }
+
+    .menu-options button {
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    #startButton {
+        min-width: 180px;
+        padding: 12px 20px;
+    }
+}
+
+/* ==============================
+   PROFESSIONAL IMAGE ASSETS
+============================== */
+
+/* Game Background */
+.game-area {
+    background-image:
+        linear-gradient(rgba(3, 8, 23, 0.25), rgba(3, 8, 23, 0.25)),
+        url("assets/background.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Player Spaceship */
+.spaceship {
+    width: 55px;
+    height: 65px;
+    background-image: url("assets/spaceship.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    clip-path: none;
+    border: none;
+    filter: drop-shadow(0 0 10px #00cfff);
+}
+
+/* Remove old engine flame */
+.spaceship::after {
+    display: none;
+}
+
+/* Professional Asteroid Images */
+
+.asteroid {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.asteroid::before {
+    display: none;
+}
+
+.asteroid-1 {
+    background-image: url("assets/asteroid-1.png");
+}
+
+.asteroid-2 {
+    background-image: url("assets/asteroid-2.png");
+}
+
+.asteroid-3 {
+    background-image: url("assets/asteroid-3.png");
+}
+/* Professional Coin and Shield Images */
+
+.collectible {
+    width: 36px;
+    height: 36px;
+    font-size: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.collectible img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Professional HUD Icons */
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hud-item img,
+#shieldStatus img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+#shieldStatus {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+/* Professional Game Logo */
+
+.game-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-logo img {
+    width: 190px;
+    height: 65px;
+    object-fit: contain;
+}
+/* Separate Popup Game Logo */
+
+.popup-game-logo {
+    display: block;
+    width: 90px;
+    max-width: 42.5%;
+    height: 32px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+/* Hide duplicate main menu heading */
+.game-message:has(.popup-game-logo) h2 {
+    display: none;
+}
+.menu-image-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-image-button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.menu-image-button span {
+    font-size: 14px;
+}
+#soundButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#soundButton img,
+.menu-image-button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+/* Professional Explosion Image Effect */
+
+.explosion-image {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-image: url("assets/explosion.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 10;
+    animation: explosionAnimation 600ms ease-out forwards;
+}
+
+@keyframes explosionAnimation {
+    0% {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
